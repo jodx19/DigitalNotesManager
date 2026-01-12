@@ -1,0 +1,28 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.dotCover
+*.DS_Store
+_ReSharper*/
+packages/
+*.nupkg
+*.snk
+TestResults/
+*.log
+*.vsconfig
+.vscode/
+*.ide.*
+
+# Rider
+.idea/
+
+# Publish output
+publish/
+
+# EF Migrations
+Migrations/
