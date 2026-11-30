@@ -1,115 +1,68 @@
 # Digital Notes Manager
 
-ãáÎÕ ÇáãÔÑæÚ
+A Windows desktop application for managing personal notes, built with **C# Windows Forms on .NET 9** and **Entity Framework Core with SQL Server**.
 
-Digital Notes Manager åæ ÊØÈíŞ ÓØÍ ãßÊÈ (Windows Forms) áÅÏÇÑÉ ÇáãáÇÍÙÇÊ ÇáÔÎÕíÉ: ÅäÔÇÁ¡ ÊÚÏíá¡ ÊäÙíã æÍİÙ ÇáãáÇÍÙÇÊ. ÇáãÔÑæÚ ãÈäí Úáì .NET 9 æíÓÊÎÏã Entity Framework Core ãÚ SQL Server ááÈíÇäÇÊ¡ ßãÇ íÓÊİíÏ ãä Dependency Injection ÚÈÑ Generic Host áÊßæíä ÇáÎÏãÇÊ æÇáÜ DbContext.
+## Features
 
-ÇáÃåÏÇİ æÇáæÙÇÆİ ÇáÃÓÇÓíÉ
+- User registration and login
+- Create, edit, view and delete notes, each with a title, content, category, creation date and reminder date
+- Notes shown as cards on a main window that uses a multiple-document interface (MDI)
+- Category management (add and select categories)
+- Rich-text note editor with save-to-file support
+- Reminder date stored per note
 
-- ÊÓÌíá ÏÎæá æÊÓÌíá ãÓÊÎÏãíä.
-- ÅäÔÇÁ æÊÍÑíÑ æÍĞİ ÇáãáÇÍÙÇÊ.
-- ÊäÙíã ÇáãáÇÍÙÇÊ Öãä "İÆÇÊ" (Categories).
-- ÏÚã ÍİÙ/İÊÍ ÇáãáİÇÊ ÈÕíÛ äÕíÉ æRTF.
-- ÏÚã ÊĞßíÑÇÊ (Reminder) æÚÑÖ ÅÔÚÇÑÇÊ ÈÓíØÉ.
-- æÇÌåÉ ãÊÚÏÏÉ ÇáäæÇİĞ (MDI) ááæÕæá Åáì ÚÏÉ ãáÇÍÙÇÊ İí äİÓ ÇáæŞÊ.
+## Tech stack
 
-ÇáãáİÇÊ æÇáãÌáÏÇÊ ÇáãåãÉ
+| Area | Technology |
+|---|---|
+| UI | Windows Forms (`net9.0-windows`) |
+| Data access | Entity Framework Core 9 (SQL Server provider), code-first migrations |
+| Startup and configuration | Generic Host with dependency injection, `appsettings.json` |
 
-- `DigitalNotesManager.csproj` — ãáİ ÇáãÔÑæÚ (WinForms¡ net9.0-windows).
-- `appsettings.json` — ÅÚÏÇÏÇÊ ÇáÊØÈíŞ¡ ÓáÓáÉ ÇáÇÊÕÇá ÈŞÇÚÏÉ ÇáÈíÇäÇÊ.
-- `Context/MyContext.cs` — ÊÚÑíİ `DbContext` ááßíÇäÇÊ: `Users`, `Notes`, `Categories`¡ æÅÚÏÇÏ ÇÊÕÇá SQL Server.
-- `Context/MyContextFactory.cs` — ãÕäÚ Òãä ÇáÊÕãíã `IDesignTimeDbContextFactory<MyContext>` áÇÒÏæÇÌíÉ ÃÏæÇÊ EF.
-- `Model/` or `Login.Model` æ `NoteEditor.Models` — ÍíË ÊæÌÏ ÇáßíÇäÇÊ (äãÇĞÌ ÇáÈíÇäÇÊ):
-  - `Note` — ÊãËíá ÇáãáÇÍÙÉ ãÚ ÎÕÇÆÕ ãËá Title, Content, Category, CreationDate, ReminderDate, UserID.
-  - `User` — ÊãËíá ÇáãÓÊÎÏã ãÚ Username æ Password æ ÚáÇŞÉ One-to-Many ãÚ Note.
-  - `Category` — ÊãËíá ÇáİÆÉ ãÚ CategoryId æCategoryName.
-- `Forms/` æãáİÇÊ ÇáæÇÌåÉ ÇáÑÆíÓíÉ:
-  - `LoginForm.cs` — æÇÌåÉ ÇáÏÎæá.
-  - `RegisterForm.cs` — æÇÌåÉ ÊÓÌíá ÇáãÓÊÎÏã.
-  - `MainForm.cs` — ÇáæÇÌåÉ ÇáÑÆíÓíÉ (MDI): íÚÑÖ ÇáŞæÇÆã¡ ÇáÈØÇŞÇÊ¡ æÅÏÇÑÉ ÇáãáÇÍÙÇÊ.
-  - `Form1.cs` — ãÍÑøÑ/ãäÔÆ ÇáãáÇÍÙÇÊ.
-  - `Categoryform.cs`, `AddCategory.cs`, `CategorySelector.cs` — ÅÏÇÑÉ ÇáİÆÇÊ.
-  - `NoteCard.cs` — ãßæøä ÚÑÖ ÇáÈØÇŞÉ áßá ãáÇÍÙÉ.
-  - `viewNote.cs` — äÇİĞÉ ÚÑÖ ãáÇÍÙÉ.
-- `tools/SeedRunner/` — ãÔÑæÚ ÃÏÇÉ ãÓÇÚÏÉ áÊÔÛíá ÈíÇäÇÊ ÇÈÊÏÇÆíÉ (Seed). íõİÖá ÊÔÛíáå ßãÔÑæÚ ãäİÕá.
+## Project structure
 
-Êßæíä ÇáÇÊÕÇá ÈŞÇÚÏÉ ÇáÈíÇäÇÊ
+```text
+Context/      MyContext (DbContext) and a design-time factory for EF tools
+Model/        User, Note, Category
+Data/         SeedData
+Migrations/   EF Core migrations
+*Form.cs      LoginForm, RegisterForm, MainForm, Form1 (note editor), Categoryform, AddCategory, CategorySelector, NoteCard
+Program.cs    Builds the host, registers MyContext and the forms, applies migrations at startup
+```
 
-- `appsettings.json` íÍÊæí ÇáÂä Úáì:
+## Getting started
 
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=.;Database=DigitalNotesDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true"
-  },
-  "Logging": { ... }
-}
+Requirements: Windows, .NET 9 SDK, SQL Server (a local instance or LocalDB).
 
-ãáÇÍÙÉ: ÃËäÇÁ ÇáÊØæíÑ Êã ÅÖÇİÉ `TrustServerCertificate=True` áÊÌÇæÒ ÃÎØÇÁ ÇáÔåÇÏÉ ÚäÏ ÇáÇÊÕÇá ÈÎÇÏã ãÍáí. ÈÏíá Âãä ááÊØæíÑ: ÇÓÊÎÏã LocalDB `Server=(localdb)\\MSSQLLocalDB;`.
+```bash
+git clone https://github.com/jodx19/DigitalNotesManager.git
+cd DigitalNotesManager
+dotnet restore
+dotnet run
+```
 
-ÊåíÆÉ `MyContext` æDI
+On startup the app applies the EF Core migrations and creates the `DigitalNotesDb` database if it does not exist.
 
-- `Context/MyContext.cs` íÏÚã ËáÇËÉ ÓíäÇÑíæåÇÊ ÅäÔÇÁ:
-  - ßæäÓÊÑßÊæÑ ÈÏæä æÓÇÆØ (áÊæáÒ Ãæ ÃæŞÇÊ ÎÇÕÉ).
-  - ßæäÓÊÑßÊæÑ íŞÈá `DbContextOptions<MyContext>` (áÜ DI ÚÈÑ Host).
-  - ßæäÓÊÑßÊæÑ íŞÈá `IConfiguration`¡ æíŞÑÃ ÓáÓáÉ ÇáÇÊÕÇá ÏÇÎá `OnConfiguring` ÅĞÇ áã Êßä ÇáÎíÇÑÇÊ ãõÍÏÏÉ.
-- `Program.cs`:
-  - íÈäí `IConfiguration` ãä `appsettings.json`.
-  - íäÔÆ Host ÚÈÑ `Host.CreateDefaultBuilder()` æíÓÌá `MyContext` ÈÇÓÊÎÏÇã `services.AddDbContext<MyContext>(...)`.
-  - íäİøĞ `ctx.Database.Migrate()` ÚäÏ ÇáÅŞáÇÚ áÊØÈíŞ ÇáãåÇÌÑÇÊ ÊáŞÇÆíÇğ.
+### Configuration
 
-ÃÏæÇÊ EF Core Òãä ÇáÊÕãíã
+The connection string is `ConnectionStrings:DefaultConnection` in `appsettings.json`. The default targets a local SQL Server (`Server=.`) with Windows authentication. Change it to match your machine.
 
-- ÃÖİäÇ `Context/MyContextFactory.cs` (IDesignTimeDbContextFactory) áÊÌäÈ ÛãæÖ ãõäÔÆí `MyContext` ÚäÏ ÊÔÛíá ÃæÇãÑ `dotnet ef` Òãä ÇáÊÕãíã.
-- ÊæÕíÊí: ÇÓÊÎÏã ÏÇÆãğÇ `IDesignTimeDbContextFactory` ÚäÏãÇ íßæä áÏì DbContext ÚÏÉ ßæäÓÊÑßÊÑÇÊ áÊÓåíá Úãá ÃÏæÇÊ EF.
+To manage migrations by hand:
 
-ßíİíÉ ÅäÔÇÁ æÊØÈíŞ ÇáãåÇÌÑÇÊ (Migrations)
+```bash
+dotnet ef migrations add <Name>
+dotnet ef database update
+```
 
-1. ÊÍŞŞ ãä ÊËÈíÊ `dotnet-ef`:
-   - `dotnet tool list --global` íÌÈ Ãä íÚÑÖ `dotnet-ef`.
-2. ÅäÔÇÁ ãåÇÌÑÉ ÌÏíÏÉ:
-   - `dotnet ef migrations add InitialFullCreate --project DigitalNotesManager.csproj --startup-project DigitalNotesManager.csproj`
-3. ÊØÈíŞ ÇáãåÇÌÑÇÊ Úáì ŞÇÚÏÉ ÇáÈíÇäÇÊ:
-   - `dotnet ef database update --project DigitalNotesManager.csproj --startup-project DigitalNotesManager.csproj`
-4. ÅĞÇ ÃÑÏÊ ÅÚÇÏÉ ÈäÇÁ ÇáŞÇÚÏÉ (ÊÌÑíÈí):
-   - `dotnet ef database drop --project DigitalNotesManager.csproj --startup-project DigitalNotesManager.csproj --force`
+## Known limitations
 
-ÇáãÔßáÇÊ ÇáÊí æÇÌåäÇåÇ æÇáÍáæá
+- Passwords are stored as plain text in the `Users` table. Hash them (for example with PBKDF2 or Argon2) before using the app with real data.
+- The data layer lives in the same project as the UI. There are no automated tests.
 
-- Ambiguous constructors: ÈÓÈÈ æÌæÏ ÚÏÉ ßæäÓÊÑßÊÑÇÊ İí `MyContext`¡ ÃÏæÇÊ EF ÃÈáÛÊ Úä ÛãæÖ. ÇáÍá: ÃäÔÃäÇ `MyContextFactory` áÒãä ÇáÊÕãíã.
-- ÎØÃ SSL/ÔåÇÏÉ ÚäÏ ÇáÇÊÕÇá ãÚ `Server=.`: Íõáøó ãÄŞÊğÇ ÚÈÑ `TrustServerCertificate=True` İí ÓáÓáÉ ÇáÇÊÕÇá. ááãÍíØ ÇáÅäÊÇÌí¡ ËÈÊ ÔåÇÏÉ ãæËæŞÉ Ãæ ÇÓÊÎÏã ÇÊÕÇá ãÔİøÑ ÕÍíÍ.
-- ÊßÑÇÑ ÌÏÇæá ÚäÏ ãÍÇæáÉ ÊØÈíŞ ãåÇÌÑÇÊ Úáì ŞÇÚÏÉ ãæÌæÏÉ: Êã ÍáåÇ ÈÍĞİ ÇáŞÇÚÏÉ Ëã ÅÚÇÏÉ ÊØÈíŞ ÇáãåÇÌÑÇÊ (`database drop` Ëã `database update`).
+## License
 
-ÊÍĞíÑÇÊ İí ÇáãÔÑæÚ
+No license file is included in this repository yet.
 
-- Nullable reference warnings: ÇáÚÏíÏ ãä ÇáÎÕÇÆÕ/events/ÍŞæá ÛíÑ ãõåíÃÉ. íæÕì ÈãÑÇÌÚÊåÇ æÅÖÇİÉ `string?` Ãæ `required` Ãæ ÊåíÆÉ ÇáŞíã áÊŞáíá ÊÍĞíÑÇÊ ÇáÜcompiler.
-- ßáãÇÊ ÇáãÑæÑ ãÎÒäÉ ßäÕ æÇÖÍ: íÌÈ ÇÓÊÈÏÇá Ğáß ÈÊÌÒÆÉ ÂãäÉ (PBKDF2, bcrypt, Argon2) ŞÈá Ãí äÔÑ.
+## Author
 
-ÊÍÓíäÇÊ ãŞÊÑÍÉ
-
-- ÇÓÊÎÏÇã ÑãÒ ãÑæÑ ãÔİÑ ÈÏáÇğ ãä ÊÎÒíä ÇáäÕ ÇáæÇÖÍ.
-- ÏãÌ ÊÓÌíá ãÑßÒí (Serilog) áÊÓÌíá ÃÎØÇÁ ÇáÊØÈíŞ æåÌÑÉ ÇáŞÇÚÏÉ.
-- äŞá ßá ÇáäãÇĞÌ (Models) Åáì ãÔÑæÚ æÇÍÏ/ÇÓã ãÓÇÍÉ æÇÖÍÉ (`Login.Model` Ãæ `NoteEditor.Models`) áÊŞáíá ÇáÇÑÊÈÇß.
-- İÕá ØÈŞÉ ÇáÈíÇäÇÊ İí ãÔÑæÚ Class Library ãäİÕá (ãËáÇğ `DigitalNotesManager.Data`) áÊÍÓíä ÇáÇÎÊÈÇÑ æÅÚÇÏÉ ÇáÇÓÊÎÏÇã.
-- ÅÖÇİÉ ÇÎÊÈÇÑÇÊ (Unit/Integration) ÎÇÕÉ ÈØÈŞÉ ÇáÈíÇäÇÊ.
-
-ÇáÊÍŞŞ ÇáíÏæí ãä ÇáÌÏÇæá
-
-- ÈÚÏ `database update`¡ ÇİÊÍ SQL Server Management Studio Ãæ Azure Data Studio¡ æÇÊÕá ÈÇáãÎÏã:
-  - ÇÈÍË Úä ŞÇÚÏÉ `DigitalNotesDb` Ëã ÇáÌÏÇæá: `Users`, `Notes`, `Categories`.
-  - ÊÍŞŞ ãä ÇáãİÇÊíÍ æÇáİåÇÑÓ æÇáŞíæÏ.
-
-ÃæÇãÑ ãİíÏÉ ÓÑíÚÉ
-
-- `dotnet restore`
-- `dotnet build`
-- `dotnet ef migrations list --project DigitalNotesManager.csproj --startup-project DigitalNotesManager.csproj`
-- `dotnet ef database update --project DigitalNotesManager.csproj --startup-project DigitalNotesManager.csproj`
-
-ÎÇÊãÉ
-
-ÇáãÔÑæÚ ÌÇåÒ ááÊÔÛíá ãÍáíğÇ ÈÚÏ ÖÈØ ÓáÓáÉ ÇáÇÊÕÇá. Êã ÅÚÏÇÏ EF Core æãåÇÌÑÇÊå æÊæİÑÊ ÂáíÇÊ Òãä ÇáÊÕãíã. åäÇß ÈÚÖ ÇáÊÍÓíäÇÊ ÇáÃãäíÉ æÇáÊäÙíãíÉ ÇáãæÕì ÈåÇ ŞÈá ÇáÇÓÊÎÏÇã İí ÈíÆÉ ÅäÊÇÌíÉ.
-
-ÅĞÇ ÊæÏ¡ ÃÓÊØíÚ ÇáÂä:
-- ÅÖÇİÉ ãËÇá ÇÓÊÚáÇã SQL ááÊÍŞŞ ãä ÇáåíÇßá¡
-- ÅÕáÇÍ ÊÍĞíÑÇÊ nullable ÊáŞÇÆíğÇ Ãæ ÇŞÊÑÇÍ ÊÛííÑÇÊ¡
-- İÕá ØÈŞÉ ÇáÈíÇäÇÊ Åáì ãÔÑæÚ ãÓÊŞá Ãæ ÅÚÇÏÉ ÊÓãíÉ ÇáãÓÇÍÇÊ ÇáÇÓã (namespaces).
+Mahmoud El Safi
